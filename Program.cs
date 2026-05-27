@@ -1,7 +1,7 @@
 //för databa koppling mot mariadb
 using Microsoft.EntityFrameworkCore;
 using bilfirman.Models; // eller där din CarDbContext ligger
-using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Authentication.Cookies;//för cookie baser inloggning
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -23,7 +23,7 @@ builder.Services.AddDbContext<CarDbContext>(options =>
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
     .AddCookie(options =>
     {
-        options.LoginPath = "/Account/Login";
+        options.LoginPath = "/Account/Login";//vilken är vår login 
     });
 var app = builder.Build();
 
