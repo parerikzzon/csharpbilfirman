@@ -1,0 +1,47 @@
+@model bilfirman.Models.Car
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-6 offset-md-3">
+            <h1 class="mb-4">Redigera bil</h1>
+
+            <form asp-action="Edit" method="post" class="needs-validation">
+                @Html.AntiForgeryToken()
+
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <input type="hidden" asp-for="Id" />
+                <input type="hidden" asp-for="CreatedAt" />
+
+                <div class="mb-3">
+                    <label asp-for="Brand" class="form-label">Märke</label>
+                    <input asp-for="Brand" class="form-control" />
+                    <span asp-validation-for="Brand" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Model" class="form-label">Modell</label>
+                    <input asp-for="Model" class="form-control" />
+                    <span asp-validation-for="Model" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Year" class="form-label">Årsmodell</label>
+                    <input asp-for="Year" type="number" class="form-control" />
+                    <span asp-validation-for="Year" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="RegNumber" class="form-label">Registreringsnummer</label>
+                    <input asp-for="RegNumber" class="form-control" />
+                    <span asp-validation-for="RegNumber" class="text-danger small"></span>
+                </div>
+
+                <div class="mt-4 d-flex justify-content-between align-items-center">
+                    <button type="submit" class="btn btn-primary">Spara ändringar</button>
+                    <a asp-action="Index2" class="text-secondary text-decoration-none">Tillbaka till listan</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

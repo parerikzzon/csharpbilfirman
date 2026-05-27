@@ -1,0 +1,12 @@
+[
+  {
+    "Email": "pei@du.se",
+    "Password": "admin",
+    "Role": "Admin"
+  },
+  {
+    "Email": "kalle@du.se",
+    "Password": "user",
+    "Role": "User"
+  }
+]

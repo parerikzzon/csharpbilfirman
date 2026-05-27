@@ -1,0 +1,41 @@
+@using System.Linq;
+@model IEnumerable<bilfirman.Models.Car>
+
+
+<h1>Bilar 🚗</h1>
+
+<a class="nav-link" asp-area="" asp-controller="Car" asp-action="Index2">Cars med EF</a>
+<a asp-controller="Car" asp-action="Create">Lägg till ny bil</a>
+
+@if (Model != null && Model.Any())
+{
+    <table class="table table-striped">
+
+        <thead>
+            <tr>
+                <th>Brand</th>
+                <th>Model</th>
+                <th>Year</th>
+                <th>Reg Nummer</th>
+            </tr>
+        </thead>
+        <tbody>
+
+            @foreach (Car car in Model)
+            {
+
+                <tr>
+                    <td>@car.Brand</td>
+                    <td>@car.Model</td>
+                    <td>@car.Year</td>
+                    <td>@car.RegNumber</td>
+                </tr>
+
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>Inga bilar hittades</p>
+}

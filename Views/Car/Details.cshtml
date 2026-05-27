@@ -1,0 +1,31 @@
+@model bilfirman.Models.Car
+
+<div class="container mt-4">
+
+    <div class="card shadow">
+
+        <div class="card-header">
+            <h3>@Model.Brand @Model.Model</h3>
+        </div>
+
+        <div class="card-body">
+
+            <p><strong>År:</strong> @Model.Year</p>
+            <p><strong>Registreringsnummer:</strong> @Model.RegNumber</p>
+
+            <p><strong>Skapad:</strong> @(Model.CreatedAt?.ToString("yyyy-MM-dd HH:mm"))</p>
+            <p><strong>Uppdaterad:</strong> @(Model.UpdatedAt?.ToString("yyyy-MM-dd HH:mm"))</p>
+
+        </div>
+
+        <div class="card-footer d-flex gap-2">
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Redigera</a>
+            <form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+                <button class="btn btn-danger"
+                        onclick="return confirm('Vill du verkligen ta bort denna @Model.Brand med regnummer: @Model.RegNumber?')">
+                    Ta bort
+                </button>
+            </form>
+        </div>
+
+    </div>

@@ -1,0 +1,77 @@
+@using System.Linq;
+@model IEnumerable<bilfirman.Models.Car>
+
+
+<h1>Bilar 🚗</h1>
+
+<a class="nav-link" asp-area="" asp-controller="Car" asp-action="Index2">Cars med EF</a>
+<a asp-controller="Car" asp-action="Create">Lägg till ny bil</a>
+
+@if (Model != null && Model.Any())
+{
+    <table class="table table-striped">
+
+        <thead>
+            <tr>
+                <th>Brand</th>
+                <th>Model</th>
+                <th>Year</th>
+                <th>Reg Nummer</th>
+                <th>Skapad</th>
+                <th>Uppdaterad</th>
+                <th>Mer info om bilen</th>
+                <th>Editera bilen</th>
+                <th>Ta bort bilen</th>
+            </tr>
+        </thead>
+        <tbody>
+
+            @foreach (Car car in Model)
+            {
+
+                <tr>
+                    <td>@car.Brand</td>
+                    <td>@car.Model</td>
+                    <td>@car.Year</td>
+                    <td>@car.RegNumber</td>
+                    <td>@car.CreatedAt?.ToString("yyyy-MM-dd HH:mm")</td>
+                    <!--? värdet kan vara null (saknas) kör ToString bara om värdet finns-->
+                    <td>@car.UpdatedAt?.ToString("yyyy-MM-dd HH:mm")</td>
+                    <!--? värdet kan vara null (saknas) kör ToString bara om värdet finns-->
+                    <td>
+                        <a asp-action="Details" asp-route-id="@car.Id">Mer info</a>
+                    </td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@car.Id">Redigera</a>
+                    </td>
+                    <td>
+                        <form asp-action="Delete" asp-route-id="@car.Id" method="post">
+                            <button class="btn btn-danger"
+                                    onclick="return confirm('Vill du verkligen ta bort denna @car.Brand med regnummer: @car.RegNumber?')">
+                                Ta bort
+                            </button>
+                        </form>
+                    </td>
+
+                </tr>
+
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>Inga bilar hittades</p>
+}
+
+<script>
+document.querySelectorAll("tbody tr").forEach(row => {
+    row.addEventListener("mouseover", function () {
+        this.style.backgroundColor = "orange";
+    });
+
+    row.addEventListener("mouseout", function ()  {
+        this.style.backgroundColor = "";
+    });
+});
+</script>

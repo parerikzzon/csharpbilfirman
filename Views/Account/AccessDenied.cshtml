@@ -1,0 +1,35 @@
+@{
+    ViewData["Title"] = "Åtkomst nekad";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card border-danger shadow">
+                
+                <div class="card-header bg-danger text-white text-center py-3">
+                    <h2 class="card-title h4 m-0">🛑 Åtkomst nekad</h2>
+                </div>
+                
+                <div class="card-body text-center p-4">
+                    <p class="lead">Här var det stopp!</p>
+                    <p class="text-muted">
+                        Du är inloggad i systemet, men ditt konto saknar de <strong>Admin-rättigheter</strong> som krävs för att ändra eller redigera bilar.
+                    </p>
+                    
+                    <hr class="my-4" />
+                    
+                    <div class="d-grid gap-2 d-sm-block">
+                        <a asp-controller="Car" asp-action="Index2" class="btn btn-primary me-sm-2">
+                            Tillbaka till listan
+                        </a>
+                        <a asp-controller="Account" asp-action="Logout" class="btn btn-outline-danger">
+                            Logga ut / Byt konto
+                        </a>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+</div>

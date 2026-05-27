@@ -1,0 +1,86 @@
+## Leksaker och kompileringsfiler (Build outputs)
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+## Visual Studio temporära filer och verktyg (.vs)
+.vs/
+Generated%20Files/
+_ReSharper*/
+*.[Cc]sproj.user
+*.[Uu]ser
+*.[Uu]serOSOnline
+*.[Su]o
+*.[Mm]su
+*.[Cc]hoices
+*.opendb
+*.tlog
+*.idb
+*.ipch
+*.dbmdl
+*.jsproj.user
+*.sqlproj.user
+*.myconcrete
+*.dbsnapshot
+
+## .NET Core / ASP.NET Core specifikt
+project.lock.json
+project.fragment.lock.json
+artifacts/
+out/
+/AspNetCores.sitemap
+.telerik-web-report-designer-settings.json
+
+## Secrets och lokala miljöinställningar (VÄLDIGT VIKTIGT)
+# Innehåller känsliga anslutningssträngar och API-nycklar för lokal utveckling
+appsettings.Development.json
+appsettings.Local.json
+*.secrets.json
+.microsoft.visualstudio.web.usersecrets.json
+
+## Paketleverantörer (Rensar NuGet-cacher och lokala kopior)
+*.nupkg
+# Exkludera pakethandlare om du använder äldre format (globala cachen behövs inte i git)
+**/packages/*
+!**/packages/repositories.config
+**/Paket/
+
+## Visual Studio Code
+.vscode/
+!.vscode/extensions.json
+.factorypath
+
+## JetBrains Rider / Resharper
+.idea/
+*.sln.iml
+
+## Server- och publiceringsfiler (Publish output)
+*.deploy.cmd
+*.pubxml
+*.pubxml.user
+*.Publish.xml
+
+## Frontend-verktyg (Om du kör npm/webpack/gulp i ditt MVC-projekt)
+node_modules/
+bower_components/
+wwwroot/lib/
+.sass-cache/
+.eslintcache
+.parcel-cache/
+.cache/
+
+## Operativsystemspecifikt
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store

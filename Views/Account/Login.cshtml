@@ -1,0 +1,24 @@
+@{
+    ViewData["Title"] = "Logga in";
+}
+
+<h1>Logga in</h1>
+
+@if (ViewBag.Error != null)
+{
+    <p style="color:red;">@ViewBag.Error</p>
+}
+
+<form asp-action="Login" method="post">
+    <div>
+        <label>E-post:</label><br />
+        <input type="email" name="email" required />
+    </div>
+    <br />
+    <div>
+        <label>Lösenord:</label><br />
+        <input type="password" name="password" required />
+    </div>
+    <br />
+    <button type="submit">Logga in</button>
+</form>
